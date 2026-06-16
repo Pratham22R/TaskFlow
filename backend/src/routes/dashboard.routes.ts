@@ -1,0 +1,12 @@
+import { Router } from 'express';
+import { DashboardController } from '../controllers/dashboard.controller';
+import { authenticate } from '../middleware/auth.middleware';
+
+const router = Router();
+
+router.use(authenticate);
+
+router.get('/stats', DashboardController.getStats);
+router.get('/project-activity/:projectId', DashboardController.getProjectActivity);
+
+export default router;
